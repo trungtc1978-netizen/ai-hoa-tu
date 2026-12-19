@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Hòa Tú – Kho dữ liệu lĩnh vực</title>
+<meta name="claude:search" content="Ứng dụng điện thoại mở nhanh các sổ ghi chú NotebookLM theo lĩnh vực công tác của chính quyền xã. Thanh tiêu đề xanh đậm với biểu tượng cán cân vàng, lưới thẻ trắng có biểu tượng màu, ô tìm kiếm, chế độ sửa để thêm, sửa, xóa sổ. Giống một launcher hoặc màn hình phím tắt.">
+<meta name="theme-color" content="#0f2147">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL@24,500,1&display=block" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0b1220);--card:light-dark(#fff,#151f33);--ink:light-dark(#14213d,#e9eef7);--mute:light-dark(#5d6a82,#9aa8bf);--line:light-dark(#e3e8f0,#24304a);--navy:#0f2147;--gold:#f2b632}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.i{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-size:24px}
+header{background:linear-gradient(160deg,#16305e,var(--navy));color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 46px}
+.top{max-width:960px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:48px;height:48px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center}
+.logo .i{font-size:30px}
+h1{margin:0;font-size:clamp(18px,5.5vw,22px);white-space:nowrap;font-weight:700;letter-spacing:.3px;color:var(--gold);line-height:1.1}
+.sub{font-size:12.5px;color:#c9d4ea;line-height:1.3}
+.brand{flex:1}
+header button{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#ffffff1a;color:#fff;display:grid;place-items:center;cursor:pointer}
+header button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+main{max-width:960px;margin:-30px auto 0;padding:0 14px calc(env(safe-area-inset-bottom) + 28px)}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:0 14px;box-shadow:0 6px 20px #0f21471f;border:1px solid var(--line)}
+.search .i{color:var(--mute)}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:16px "Be Vietnam Pro",sans-serif;padding:14px 0;outline:0}
+.search:focus-within{outline:2px solid #3b6fd8}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}
+h2{margin:0;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--gold)}
+.count{font-size:13px;color:var(--mute)}
+#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#list a,#list .ed{position:relative;display:flex;flex-direction:column;gap:10px;height:100%;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;transition:transform .12s}
+#list a:active{transform:scale(.97)}
+#list a:focus-visible{outline:3px solid #3b6fd8}
+.chip{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.no{position:absolute;top:14px;right:14px;font-size:12px;font-weight:600;color:var(--mute)}
+.nm{font-weight:600;font-size:15px;line-height:1.25}
+.go{margin-top:auto;font-size:13px;color:var(--c);font-weight:600;display:flex;align-items:center;gap:2px}
+.go .i{font-size:18px}
+.ed{cursor:default}
+.acts{margin-top:auto;display:flex;gap:6px}
+.acts button,.add{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;height:40px;flex:1;display:grid;place-items:center;cursor:pointer}
+.acts button[data-a=del]{color:#c62828}
+.add{width:100%;height:auto;min-height:120px;border-style:dashed;border-width:2px;font:600 15px "Be Vietnam Pro",sans-serif;gap:6px;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+.reset{display:block;margin:18px auto 0;border:0;background:none;color:var(--mute);font:14px "Be Vietnam Pro",sans-serif;text-decoration:underline;cursor:pointer;padding:12px}
+dialog{border:0;border-radius:20px;padding:22px;width:min(440px,calc(100% - 28px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0b122099}
+dialog h3{margin:0 0 14px;font-size:18px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+dialog input{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.err{color:#c62828;font-size:13px;min-height:18px;margin:6px 0 0}
+.row{display:flex;gap:10px;margin-top:16px}
+.row button{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.row .pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+ol{padding-left:20px;margin:0}ol li{margin:6px 0}
+@media(max-width:600px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}#list a,#list .ed{padding:12px}.no{top:12px;right:12px}.acts{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div class="logo"><span class="i">balance</span></div>
+<div class="brand"><h1>AI HÒA TÚ</h1><div class="sub">Trợ lý tham mưu hành chính</div></div>
+<button id="edit" aria-pressed="false" aria-label="Sửa danh mục"><span class="i">edit</span></button>
+<button id="help" aria-label="Hướng dẫn"><span class="i">help</span></button>
+</div>
+</header>
+<main>
+<div class="search"><span class="i">search</span><input id="q" type="search" placeholder="Tìm lĩnh vực…" aria-label="Tìm lĩnh vực" autocomplete="off"></div>
+<div class="bar"><h2>Kho dữ liệu lĩnh vực</h2><span class="count" id="count"></span></div>
+<ul id="list"></ul>
+<p class="empty" id="empty" hidden>Không có lĩnh vực phù hợp.</p>
+<button class="reset" id="reset" hidden>Khôi phục danh mục gốc</button>
+</main>
+
+<dialog id="dlg">
+<form id="f" method="dialog">
+<h3 id="dt">Thêm sổ ghi chú</h3>
+<label for="fn">Tên lĩnh vực</label>
+<input id="fn" maxlength="40" required>
+<label for="fu">Đường link sổ NotebookLM</label>
+<input id="fu" type="url" inputmode="url" placeholder="https://notebooklm.google.com/notebook/…" required>
+<p class="err" id="ferr"></p>
+<div class="row"><button type="button" id="fc">Hủy</button><button class="pri" id="fs">Lưu</button></div>
+</form>
+</dialog>
+
+<dialog id="hlp">
+<h3>Hướng dẫn</h3>
+<ol>
+<li>Chạm vào thẻ lĩnh vực để mở sổ ghi chú trên NotebookLM.</li>
+<li>Gõ vào ô tìm kiếm để lọc nhanh, gõ không dấu cũng được.</li>
+<li>Bấm nút <b>bút chì</b> để thêm, sửa, xóa hoặc đổi thứ tự sổ. Thay đổi lưu trên máy này.</li>
+<li>Cài ra màn hình chính: mở bằng Chrome, bấm ⋮ rồi chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>).</li>
+</ol>
+<div class="row"><button class="pri" id="hc">Đóng</button></div>
+</dialog>
+
+<dialog id="cf"><h3>Xác nhận</h3><p id="dlx"></p><div class="row"><button id="cn">Hủy</button><button class="pri" id="cy" style="background:#c62828;border-color:#c62828">Đồng ý</button></div></dialog>
+<script>
+{
+const DEF=[
+["VĂN BẢN QPPL","gavel","8bf06e85-f5af-4066-a6f7-3462599768a8"],
+["Y TẾ","medical_services","e8a45f67-b188-4d9c-81ff-d251150bad6a"],
+["GIÁO DỤC","school","8a8b08a6-efcd-4040-a994-0c0908b3c539"],
+["CHUYỂN ĐỔI SỐ","devices","a95064a1-4019-455b-aeeb-c5ae8cefe6e8"],
+["KẾ TOÁN","calculate","a3063a13-d97b-4e68-85ea-8275c966cac8"],
+["NGÂN SÁCH","account_balance_wallet","2aaebd3f-2913-4798-8374-db12a906eae3"],
+["NỘI VỤ","badge","e0ebda9c-5778-4ad1-955e-d7ab61bddab7"],
+["VĂN HÓA","theater_comedy","1e417ce7-b905-442b-a40f-cfa2f0f49d2d"],
+["NÔNG THÔN MỚI","agriculture","4ad00833-a538-415c-8df6-70763c905bca"],
+["ĐẤT ĐAI","map","c4e10986-481f-4008-afb3-f36fc2959a4c"],
+["BẢO TRỢ XH","volunteer_activism","5485e9bc-982d-4ec6-ada7-c1fec9a61e64"],
+["THI ĐUA KHEN THƯỞNG","military_tech","0754febc-f40e-4560-8cea-1f3ded55c0c4"],
+["ĐẢNG","flag","4d289b3c-91eb-4f87-a9d8-a97c6497cd04"],
+["KPI","monitoring","cb2379df-b13e-4230-8bc0-d216859f3324"],
+["SỐ HÓA","document_scanner","589af9b9-7e51-4b0c-b685-e66f1ff6e27d"],
+["BCĐ NQ 57","rocket_launch","f9d0ac88-9b9e-4174-a7ea-4530349a5d52"],
+["NGÂN SÁCH 2027","savings","4c3bca25-eb7c-418a-8b8c-c02e128a5544"]
+].map(([n,i,id])=>({n,i,u:"https://notebooklm.google.com/notebook/"+id}));
+const COL=["#2f5bd3","#0f8a6c","#d9822b","#1d8bb0","#7b4fd6","#c0392b","#2e7d5b","#b83b78"];
+const KEY="aiht.notebooks.v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase();
+const safeUrl=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:null}catch{return null}};
+let items,saved=false,editing=false,cur=-1;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)){items=s.filter(x=>x&&x.n&&safeUrl(x.u));saved=true}}catch{}
+if(!items)items=DEF.map(x=>({...x}));
+const save=()=>{saved=true;try{localStorage.setItem(KEY,JSON.stringify(items))}catch{}};
+
+function render(){
+  const k=fold($("q").value.trim());
+  const rows=items.map((x,idx)=>({x,idx})).filter(r=>!k||fold(r.x.n).includes(k));
+  $("list").innerHTML=rows.map(({x,idx})=>{
+    const c=COL[idx%COL.length],no=String(idx+1).padStart(2,"0");
+    const head=`<span class="chip"><span class="i">${esc(x.i||"menu_book")}</span></span><span class="no">${no}</span><span class="nm">${esc(x.n)}</span>`;
+    return editing
+      ?`<li style="--c:${c}"><div class="ed">${head}<div class="acts">
+<button data-a="up" data-i="${idx}" aria-label="Lên trên"><span class="i">arrow_upward</span></button>
+<button data-a="edit" data-i="${idx}" aria-label="Sửa ${esc(x.n)}"><span class="i">edit</span></button>
+<button data-a="del" data-i="${idx}" aria-label="Xóa ${esc(x.n)}"><span class="i">delete</span></button></div></div></li>`
+      :`<li style="--c:${c}"><a href="${esc(x.u)}" target="_blank" rel="noopener">${head}<span class="go">Tra cứu<span class="i">chevron_right</span></span></a></li>`;
+  }).join("")+(editing&&!k?`<li><button class="add" data-a="add"><span class="i">add_circle</span>Thêm sổ</button></li>`:"");
+  $("count").textContent=items.length+" sổ";
+  $("empty").hidden=rows.length>0||editing;
+  $("reset").hidden=!(editing&&saved);
+}
+
+function open(idx){
+  cur=idx;const x=items[idx];
+  $("dt").textContent=x?"Sửa sổ ghi chú":"Thêm sổ ghi chú";
+  $("fn").value=x?x.n:"";$("fu").value=x?x.u:"";$("ferr").textContent="";
+  $("dlg").showModal();
+}
+
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const a=b.dataset.a,i=+b.dataset.i;
+  if(a==="add")open(-1);
+  else if(a==="edit")open(i);
+  else if(a==="up"&&i>0){[items[i-1],items[i]]=[items[i],items[i-1]];save();render()}
+  else if(a==="del"){cur=i;$("dlx").textContent=`Xóa sổ “${items[i].n}” khỏi danh mục?`;$("cf").showModal()}
+});
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("fn").value.trim(),u=safeUrl($("fu").value.trim());
+  if(!n){$("ferr").textContent="Nhập tên lĩnh vực.";return}
+  if(!u){$("ferr").textContent="Link phải bắt đầu bằng https://";return}
+  if(cur<0)items.push({n:n.toUpperCase(),i:"menu_book",u});else Object.assign(items[cur],{n,u});
+  save();$("dlg").close();render();
+});
+$("fc").onclick=()=>$("dlg").close();
+$("edit").onclick=()=>{editing=!editing;$("edit").setAttribute("aria-pressed",editing);render()};
+$("help").onclick=()=>$("hlp").showModal();
+$("hc").onclick=()=>$("hlp").close();
+$("q").addEventListener("input",render);
+$("reset").onclick=()=>{cur=-2;$("dlx").textContent="Bỏ mọi thay đổi và khôi phục 17 sổ gốc?";$("cf").showModal()};
+$("cy").onclick=()=>{
+  if(cur===-2){items=DEF.map(x=>({...x}));saved=false;try{localStorage.removeItem(KEY)}catch{}}
+  else{items.splice(cur,1);save()}
+  $("cf").close();render();
+};
+$("cn").onclick=()=>$("cf").close();
+render();
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
